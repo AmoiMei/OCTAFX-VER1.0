@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OctaFX Bonus</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a1f44, #082d63);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 500px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      animation: floatIn 1.2s ease-out, float 4s ease-in-out infinite;
+      opacity: 0;
+      animation-fill-mode: forwards;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      animation: fadeIn 1s ease-out 0.5s forwards;
+      opacity: 0;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      animation: fadeIn 1s ease-out 0.8s forwards;
+      opacity: 0;
+    }
+
+    .user-counter {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      color: #00d4ff;
+      animation: fadeIn 1s ease-out 1s forwards;
+      opacity: 0;
+    }
+
+    .cta-button {
+      background: #00a6ff;
+      color: #fff;
+      padding: 14px 28px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      animation: pulse 2s infinite;
+      transition: background 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background: #008cd1;
+    }
+
+    /* Profit Alert */
+    .profit-alert {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0, 166, 255, 0.95);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      animation: slideIn 0.5s ease forwards;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+    }
+
+    @keyframes floatIn {
+      0% {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 166, 255, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(0, 166, 255, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 166, 255, 0);
+      }
+    }
+
+    @keyframes slideIn {
+      0% {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .cta-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Welcome to OctaFX</h1>
+    <p>Get your exclusive trading bonus and boost your profits today!</p>
+    <div class="user-counter" id="userCounter">
+      🔵 312 traders are online now
+    </div>
+    <a href="https://t.me/Amoiaztecwin" target="_blank" class="cta-button">
+      🎁 Claim Your Bonus Here Now
+    </a>
+  </div>
+
+  <!-- Profit Alert -->
+  <div id="profit-alert" class="profit-alert hidden">
+    💰 John D. just made $176.23 trading EUR/USD!
+  </div>
+
+  <script>
+    // Online user counter logic
+    const userCounter = document.getElementById("userCounter");
+    let baseUsers = 312;
+
+    function updateUserCount() {
+      const change = Math.floor(Math.random() * 9) - 3;
+      baseUsers += change;
+      if (baseUsers < 150) baseUsers = 150;
+      if (baseUsers > 500) baseUsers = 500;
+      userCounter.textContent = `🔵 ${baseUsers} traders are online now`;
+    }
+
+    setInterval(updateUserCount, 4000); // every 4 seconds
+
+    // Fake profit alert logic
+    const alertBox = document.getElementById("profit-alert");
+
+    const names = ["John D.", "Emily R.", "Carlos T.", "Ayesha K.", "Liam M.", "Sofia V.", "Hassan P.", "Mia Z."];
+    const amounts = [76.15, 132.40, 88.55, 201.89, 176.23, 95.73, 148.20, 165.00, 220.50];
+    const assets = ["EUR/USD", "Gold", "BTC/USD", "USD/JPY", "Oil", "GBP/USD", "NASDAQ", "S&P 500"];
+
+    function showFakeProfit() {
+      const name = names[Math.floor(Math.random() * names.length)];
+      const amount = amounts[Math.floor(Math.random() * amounts.length)];
+      const asset = assets[Math.floor(Math.random() * assets.length)];
+
+      alertBox.textContent = `💰 ${name} just made $${amount.toFixed(2)} trading ${asset}!`;
+      alertBox.classList.remove("hidden");
+
+      setTimeout(() => {
+        alertBox.classList.add("hidden");
+      }, 4500); // hide after 4.5s
+    }
+
+    function startProfitAlerts() {
+      showFakeProfit();
+      setInterval(() => {
+        showFakeProfit();
+      }, Math.floor(Math.random() * 7000) + 8000); // every 8–15 sec
+    }
+
+    window.addEventListener("load", startProfitAlerts);
+  </script>
+
+</body>
+</html>
